@@ -1,0 +1,22 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.settings/
+.project
+.classpath
+.idea/
+.vscode/
+
+# Java / Maven
+target/
+*.class
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db

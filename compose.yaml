@@ -1,0 +1,17 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+
+    ports:
+      - "127.0.0.1:4566:4566"
+      - "127.0.0.1:4510-4559:4510-4559"
+
+    environment:
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:?Defina o token no arquivo .env}
+      DEBUG: "0"
+
+    volumes:
+      - localstack_data:/var/lib/localstack
+
+volumes:
+  localstack_data:
