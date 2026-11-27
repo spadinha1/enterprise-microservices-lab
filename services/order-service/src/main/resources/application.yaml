@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: order-service
+    
+  datasource:
+        url: jdbc:postgresql://localhost:5432/desenvolvimento?currentSchema=enterprise_lab
+        username: andre
+        password: dev123
+        driver-class-name: org.postgresql.Driver
+    
+  jpa:
+        hibernate:
+          ddl-auto: update
+        show-sql: true
+        open-in-view: false
+        properties:
+          hibernate:
+            format_sql: true
+
+server:
+      port: 8081
