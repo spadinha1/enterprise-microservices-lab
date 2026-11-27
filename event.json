@@ -1,0 +1,13 @@
+{
+  "orderId": 10,
+  "orderNumber": "3bb73b0b-e246-40d1-9319-56fce62e97aa",
+  "customerId": 150,
+  "totalAmount": 99.80,
+  "items": [
+    {
+      "productId": 1,
+      "sku": "PROD-001",
+      "quantity": 2
+    }
+  ]
+}
