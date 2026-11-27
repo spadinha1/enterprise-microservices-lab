@@ -12,11 +12,11 @@ import software.amazon.awssdk.services.sqs.model.CreateQueueRequest;
 public class SqsQueueInitializer {
 
 	@Bean
-	public ApplicationRunner initializeQueue(SqsClient sqsClient,
+	ApplicationRunner initializeQueue(SqsClient sqsClient,
 			@Value("${app.aws.sqs.order-created-queue}") String orderQueueName,
 			@Value("${app.aws.sqs.stock-reservation-failed-queue}") String stockQueueName) {
 
-		return ignored -> {
+		return _ -> {
 
 			var orderQueue = sqsClient.createQueue(CreateQueueRequest.builder().queueName(orderQueueName).build());
 

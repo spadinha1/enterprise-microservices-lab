@@ -1,0 +1,17 @@
+{"properties": [
+  {
+    "name": "app.security.jwt.secret",
+    "type": "java.lang.String",
+    "description": "A description for 'app.security.jwt.secret'"
+  },
+  {
+    "name": "app.aws.sqs.order-created-queue",
+    "type": "java.lang.String",
+    "description": "A description for 'app.aws.sqs.order-created-queue'"
+  },
+  {
+    "name": "app.aws.sqs.stock-reservation-failed-queue",
+    "type": "java.lang.String",
+    "description": "A description for 'app.aws.sqs.stock-reservation-failed-queue'"
+  }
+]}

@@ -13,7 +13,7 @@ import software.amazon.awssdk.services.sqs.SqsClient;
 public class SqsConfig {
 
     @Bean
-    public SqsClient sqsClient() {
+    SqsClient sqsClient() {
         return SqsClient.builder()
                 .endpointOverride(URI.create("http://localhost:4566"))
                 .region(Region.US_EAST_1)

@@ -1,31 +1,28 @@
 spring:
-  application:
-    name: inventory-service
+    application:
+        name: inventory-service
 
-  datasource:
-    url: jdbc:postgresql://localhost:5432/desenvolvimento?currentSchema=enterprise_lab
-    username: andre
-    password: dev123
-    driver-class-name: org.postgresql.Driver
+    datasource:
+        url: jdbc:postgresql://localhost:5432/desenvolvimento?currentSchema=enterprise_lab
+        username: andre
+        password: dev123
+        driver-class-name: org.postgresql.Driver
 
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-    open-in-view: false
-    properties:
-      hibernate:
-        format_sql: true
+    jpa:
+        hibernate:
+            ddl-auto: update
+        show-sql: true
+        open-in-view: false
 
 app:
-  security:
-    jwt:
-      secret: ${JWT_SECRET}
-  
-  aws:
-    sqs:
-      order-created-queue: order-created
-      stock-reservation-failed-queue: stock-reservation-failed
-      
+    security:
+        jwt:
+            secret: ${JWT_SECRET}
+
+    aws:
+        sqs:
+            order-created-queue: order-created
+            stock-reservation-failed-queue: stock-reservation-failed
+
 server:
-  port: 8082
+    port: 8082

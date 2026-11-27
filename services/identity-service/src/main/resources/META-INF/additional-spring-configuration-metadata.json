@@ -1,0 +1,22 @@
+{"properties": [
+  {
+    "name": "app.security.jwt.secret",
+    "type": "java.lang.String",
+    "description": "A description for 'app.security.jwt.secret'"
+  },
+  {
+    "name": "app.security.jwt.expiration",
+    "type": "java.lang.String",
+    "description": "A description for 'app.security.jwt.expiration'"
+  },
+  {
+    "name": "app.security.bootstrap-admin.username",
+    "type": "java.lang.String",
+    "description": "A description for 'app.security.bootstrap-admin.username'"
+  },
+  {
+    "name": "app.security.bootstrap-admin.password",
+    "type": "java.lang.String",
+    "description": "A description for 'app.security.bootstrap-admin.password'"
+  }
+]}

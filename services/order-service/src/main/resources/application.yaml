@@ -1,30 +1,28 @@
 spring:
-  application:
-    name: order-service
-    
-  datasource:
+    application:
+        name: order-service
+
+    datasource:
         url: jdbc:postgresql://localhost:5432/desenvolvimento?currentSchema=enterprise_lab
         username: andre
         password: dev123
         driver-class-name: org.postgresql.Driver
-    
-  jpa:
+
+    jpa:
         hibernate:
-          ddl-auto: update
+            ddl-auto: update
         show-sql: true
         open-in-view: false
-        properties:
-          hibernate:
-            format_sql: true
+
 app:
-  security:
-    jwt:
-      secret: ${JWT_SECRET}
-    
-  aws:
-    sqs:
-      order-created-queue: order-created
-      stock-reservation-failed-queue: stock-reservation-failed
+    security:
+        jwt:
+            secret: ${JWT_SECRET}
+
+    aws:
+        sqs:
+            order-created-queue: order-created
+            stock-reservation-failed-queue: stock-reservation-failed
 
 server:
-      port: 8081
+    port: 8081

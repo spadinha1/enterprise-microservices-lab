@@ -73,7 +73,7 @@ public class UserService {
 
 		String token = jwtService.generateToken(user);
 
-		return new LoginResponse(token, "Bearer", expiration);
+		return new LoginResponse(token, "Bearer",user.getUsername(), user.getRole(), expiration);
 	}
 
 }
