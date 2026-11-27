@@ -9,11 +9,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.enterprise.lab.order.domain.Order;
 import com.enterprise.lab.order.domain.OrderItem;
+import com.enterprise.lab.order.domain.OrderStatus;
 import com.enterprise.lab.order.dto.OrderItemRequest;
 import com.enterprise.lab.order.dto.OrderItemResponse;
 import com.enterprise.lab.order.dto.OrderRequest;
 import com.enterprise.lab.order.dto.OrderResponse;
 import com.enterprise.lab.order.exception.OrderNotFoundException;
+import com.enterprise.lab.order.messaging.OrderCreatedEvent;
+import com.enterprise.lab.order.messaging.OrderItemEvent;
 import com.enterprise.lab.order.repository.OrderRepository;
 
 @Service
@@ -21,9 +24,37 @@ public class OrderService {
 
 	private final OrderRepository orderRepository;
 
-	public OrderService(OrderRepository orderRepository) {
+	// private final OrderEventPublisher orderEventPublisher;
+
+	private final OutboxService outboxService;
+
+	public OrderService(OrderRepository orderRepository, OutboxService outboxService) {
 		this.orderRepository = orderRepository;
+//		this.orderEventPublisher = orderEventPublisher;
+		this.outboxService = outboxService;
 	}
+
+//	@Transactional
+//	public OrderResponse create(OrderRequest request) {
+//
+//		if (request.items() == null || request.items().isEmpty()) {
+//			throw new IllegalArgumentException("Order must contain at least one item");
+//		}
+//
+//		Order order = new Order(request.customerId());
+//
+//		for (OrderItemRequest itemRequest : request.items()) {
+//
+//			OrderItem item = new OrderItem(itemRequest.productId(), itemRequest.sku(), itemRequest.productName(),
+//					itemRequest.quantity(), itemRequest.unitPrice());
+//
+//			order.addItem(item);
+//		}
+//
+//		Order saved = orderRepository.save(order);
+//
+//		return toResponse(saved);
+//	}
 
 	@Transactional
 	public OrderResponse create(OrderRequest request) {
@@ -35,7 +66,6 @@ public class OrderService {
 		Order order = new Order(request.customerId());
 
 		for (OrderItemRequest itemRequest : request.items()) {
-
 			OrderItem item = new OrderItem(itemRequest.productId(), itemRequest.sku(), itemRequest.productName(),
 					itemRequest.quantity(), itemRequest.unitPrice());
 
@@ -43,6 +73,15 @@ public class OrderService {
 		}
 
 		Order saved = orderRepository.save(order);
+
+		List<OrderItemEvent> items = saved.getItems().stream()
+				.map(item -> new OrderItemEvent(item.getProductId(), item.getSku(), item.getQuantity())).toList();
+
+		OrderCreatedEvent event = new OrderCreatedEvent(saved.getId(), saved.getOrderNumber(), saved.getCustomerId(),
+				saved.getTotalAmount(), items);
+
+		// orderEventPublisher.publish(event);
+		outboxService.save("OrderCreatedEvent", event);
 
 		return toResponse(saved);
 	}
@@ -71,5 +110,17 @@ public class OrderService {
 
 		return new OrderResponse(order.getId(), order.getOrderNumber(), order.getCustomerId(), order.getStatus(),
 				order.getTotalAmount(), items, order.getCreatedAt(), order.getVersion());
+	}
+
+	@Transactional
+	public void cancel(Long orderId, String reason) {
+
+		Order order = orderRepository.findById(orderId).orElseThrow(() -> new OrderNotFoundException(orderId));
+
+		order.setStatus(OrderStatus.CANCELLED);
+
+		orderRepository.save(order);
+
+		System.out.println("Order " + order.getOrderNumber() + " cancelled. Reason: " + reason);
 	}
 }

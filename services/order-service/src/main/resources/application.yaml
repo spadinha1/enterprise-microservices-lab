@@ -16,6 +16,15 @@ spring:
         properties:
           hibernate:
             format_sql: true
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+    
+  aws:
+    sqs:
+      order-created-queue: order-created
+      stock-reservation-failed-queue: stock-reservation-failed
 
 server:
       port: 8081
