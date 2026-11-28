@@ -15,6 +15,7 @@ import com.enterprise.lab.identity.dto.LoginRequest;
 import com.enterprise.lab.identity.dto.LoginResponse;
 import com.enterprise.lab.identity.dto.UserRegistrationRequest;
 import com.enterprise.lab.identity.dto.UserResponse;
+import com.enterprise.lab.identity.exception.DuplicateUserException;
 import com.enterprise.lab.identity.repository.UserRepository;
 
 @Service
@@ -41,7 +42,7 @@ public class UserService {
 	public void register(String username, String rawPassword) {
 
 		if (userRepository.existsByUsername(username)) {
-			throw new IllegalArgumentException("Username already exists");
+			throw new DuplicateUserException(username);
 		}
 
 		User user = new User(username, passwordEncoder.encode(rawPassword), "ROLE_USER");
@@ -53,7 +54,7 @@ public class UserService {
 	public UserResponse register(UserRegistrationRequest request) {
 
 		if (userRepository.existsByUsername(request.username())) {
-			throw new IllegalArgumentException("Username already exists");
+			throw new DuplicateUserException(request.username());
 		}
 
 		User user = new User(request.username(), passwordEncoder.encode(request.password()), "ROLE_USER");

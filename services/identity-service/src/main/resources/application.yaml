@@ -16,7 +16,7 @@ app:
     security:
         jwt:
             secret: ${JWT_SECRET}
-            expiration: 900000
+            expiration: 3600000
         bootstrap-admin:
             username: admin
             password: ${ADMIN_PASSWORD}

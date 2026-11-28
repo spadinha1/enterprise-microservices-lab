@@ -76,4 +76,8 @@ public class ProductService {
 			product.setAvailableQuantity(product.getAvailableQuantity() - orderItemEvent.quantity());
 		}
 	}
+
+	public List<ProductResponse> findByIds(List<Long> ids) {
+		return productRepository.findAllByIdIn(ids).stream().map(this::toResponse).toList();
+	}
 }
