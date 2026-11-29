@@ -22,7 +22,7 @@ public class InventoryClient {
 	private final WebClient inventoryWebClient;
 
 	private final ReactiveCircuitBreakerFactory<?, ?> circuitBreakerFactory;
-
+	
 	InventoryClient(WebClient inventoryWebClient, ReactiveCircuitBreakerFactory<?, ?> circuitBreakerFactory) {
 		this.inventoryWebClient = inventoryWebClient;
 		this.circuitBreakerFactory = circuitBreakerFactory;
@@ -36,11 +36,13 @@ public class InventoryClient {
 				.uri(uriBuilder -> uriBuilder.path("/api/products/by-ids").queryParam("ids", productIds).build())
 				.header("Authorization", authorization).retrieve()
 				.bodyToMono(new ParameterizedTypeReference<List<ProductResponse>>() {
-				}).timeout(Duration.ofSeconds(3))
+				}).timeout(Duration.ofSeconds(5))
 				.onErrorMap(TimeoutException.class, _ -> new ServiceTimeoutException("Inventory Service")),
-
 				throwable -> {
 					if (throwable instanceof ServiceTimeoutException) {
+						System.out.println("ENTROU NO FALLBACK DO INVENTORY");
+					    System.out.println("ERRO: " + throwable.getClass().getName());
+					    System.out.println("MENSAGEM: " + throwable.getMessage());
 						return Mono.error(throwable);
 					}
 

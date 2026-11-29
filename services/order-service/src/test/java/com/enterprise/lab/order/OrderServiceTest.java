@@ -49,7 +49,7 @@ class OrderServiceTest {
 
 		when(orderRepository.save(any(Order.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-		OrderResponse response = orderService.create(request);
+		OrderResponse response = orderService.create(request, "TEST-KEY-001");
 
 		assertEquals(OrderStatus.CREATED, response.status());
 //		assertEquals(new BigDecimal("99.80"), response.totalAmount());
@@ -66,7 +66,7 @@ class OrderServiceTest {
 
 		OrderRequest request = new OrderRequest(150L, List.of());
 
-		assertThrows(IllegalArgumentException.class, () -> orderService.create(request));
+		assertThrows(IllegalArgumentException.class, () -> orderService.create(request, "TEST-KEY-001"));
 
 		verifyNoInteractions(orderRepository);
 	}
