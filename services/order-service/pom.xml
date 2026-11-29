@@ -27,9 +27,12 @@
         <tag />
         <url />
     </scm>
+
     <properties>
         <java.version>25</java.version>
+        <stubborn-contract.version>0.2.0</stubborn-contract.version>
     </properties>
+
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -46,8 +49,16 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <dependency>
+                <groupId>sh.stubborn</groupId>
+                <artifactId>stubborn-contract-dependencies</artifactId>
+                <version>${stubborn-contract.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
         </dependencies>
     </dependencyManagement>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -115,6 +126,12 @@
             <artifactId>testcontainers-postgresql</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <dependency>
+            <groupId>sh.stubborn</groupId>
+            <artifactId>stubborn-contract-starter-verifier</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -122,6 +139,12 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>sh.stubborn</groupId>
+                <artifactId>stubborn-contract-maven-plugin</artifactId>
+                <version>${stubborn-contract.version}</version>
+                <extensions>true</extensions>
             </plugin>
         </plugins>
     </build>
