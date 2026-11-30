@@ -66,7 +66,7 @@ class OrderServiceTest {
 						new BigDecimal("49.90")));
 
 		OrderResponse expectedResponse = new OrderResponse(1L, "ORD-001", 150L, OrderStatus.CREATED,
-				new BigDecimal("149.70"), items, LocalDateTime.now(), 0L);
+				new BigDecimal("149.70"), items, LocalDateTime.now(), 0L, null);
 
 		when(orderCreationTransactionService.create(any(OrderRequest.class), any(String.class), any(String.class)))
 				.thenReturn(expectedResponse);

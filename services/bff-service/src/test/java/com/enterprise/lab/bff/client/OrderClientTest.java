@@ -74,6 +74,7 @@ class OrderClientTest {
 			assertEquals(0, new BigDecimal("99.80").compareTo(order.totalAmount()));
 			assertEquals(1, order.items().size());
 			assertEquals(1L, order.items().get(0).productId());
+			assertEquals(null, order.paidAt());
 		}).verifyComplete();
 		
 //		mockWebServer.enqueue(

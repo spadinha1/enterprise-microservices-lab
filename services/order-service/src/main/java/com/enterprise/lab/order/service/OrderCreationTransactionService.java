@@ -68,7 +68,7 @@ public class OrderCreationTransactionService {
 				.toList();
 
 		return new OrderResponse(order.getId(), order.getOrderNumber(), order.getCustomerId(), order.getStatus(),
-				order.getTotalAmount(), items, order.getCreatedAt(), order.getVersion());
+				order.getTotalAmount(), items, order.getCreatedAt(), order.getVersion(), order.getPaidAt());
 	}
 
 	@Transactional(readOnly = true)

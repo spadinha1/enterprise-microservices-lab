@@ -15,6 +15,6 @@ public record OrderResponse(
     BigDecimal totalAmount,
     List<OrderItemResponse> items,
     LocalDateTime createdAt,
-    Long version
-
+    Long version,
+    LocalDateTime paidAt
 ) {}

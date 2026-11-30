@@ -47,6 +47,9 @@ public class Order {
 	@Column(nullable = false)
 	private LocalDateTime createdAt;
 
+	@Column(nullable = true)
+	private LocalDateTime paidAt;
+
 	@Version
 	private Long version;
 
@@ -119,6 +122,14 @@ public class Order {
 		this.version = version;
 	}
 
+	public LocalDateTime getPaidAt() {
+		return paidAt;
+	}
+
+	public void setPaidAt(LocalDateTime paidAt) {
+		this.paidAt = paidAt;
+	}
+
 	public OrderStatus getStatus() {
 		return status;
 	}
@@ -155,6 +166,5 @@ public class Order {
 		Order other = (Order) obj;
 		return Objects.equals(id, other.id);
 	}
-	
-	
+
 }
