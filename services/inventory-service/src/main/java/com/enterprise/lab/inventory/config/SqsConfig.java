@@ -12,14 +12,13 @@ import software.amazon.awssdk.services.sqs.SqsClient;
 @Configuration
 public class SqsConfig {
 
-    @Bean
-    SqsClient sqsClient() {
-        return SqsClient.builder()
-                .endpointOverride(URI.create("http://localhost:4566"))
-                .region(Region.US_EAST_1)
-                .credentialsProvider(
-                    DefaultCredentialsProvider.builder().build()
-                )
-                .build();
-    }
+	@Bean
+	SqsClient sqsClient() {
+//		return SqsClient.builder().endpointOverride(URI.create("http://localhost:4566")).region(Region.US_EAST_1)
+//				.credentialsProvider(DefaultCredentialsProvider.builder().build()).build();
+		
+		return SqsClient.builder()
+				.endpointOverride(URI.create(System.getenv().getOrDefault("AWS_ENDPOINT_URL", "http://localhost:4566")))
+				.region(Region.US_EAST_1).credentialsProvider(DefaultCredentialsProvider.builder().build()).build();
+	}
 }

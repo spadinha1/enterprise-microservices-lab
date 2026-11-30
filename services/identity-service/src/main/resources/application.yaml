@@ -3,7 +3,8 @@ spring:
         name: identity-service
 
     datasource:
-        url: jdbc:postgresql://localhost:5432/desenvolvimento?currentSchema=enterprise_lab
+#        url: jdbc:postgresql://localhost:5432/desenvolvimento?currentSchema=enterprise_lab
+        url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/desenvolvimento?currentSchema=enterprise_lab} 
         username: andre
         password: dev123
 

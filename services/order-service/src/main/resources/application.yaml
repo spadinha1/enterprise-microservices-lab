@@ -2,11 +2,12 @@ spring:
     application:
         name: order-service
 
-    profiles:
-        active: test
+#    profiles:
+#        active: test
 
     datasource:
-        url: jdbc:postgresql://localhost:5432/desenvolvimento?currentSchema=enterprise_lab
+        url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/desenvolvimento?currentSchema=enterprise_lab}  
+#      url: jdbc:postgresql://localhost:5432/desenvolvimento?currentSchema=enterprise_lab
         username: andre
         password: dev123
         driver-class-name: org.postgresql.Driver

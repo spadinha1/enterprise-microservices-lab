@@ -9,9 +9,92 @@ services:
     environment:
       LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:?Defina o token no arquivo .env}
       DEBUG: "0"
-
+      
     volumes:
       - localstack_data:/var/lib/localstack
+      
+    networks:   
+      - enterprise-lab
+
+      
+  bff-service:
+    image: bff-service:local
+    environment:
+          ORDER_SERVICE_URL: http://order-service:8081
+          INVENTORY_SERVICE_URL: http://inventory-service:8082
+    networks:   
+        - enterprise-lab
+    depends_on:
+        - order-service
+        - inventory-service
+    ports:
+        - "8085:8085"
+
+  api-gateway:
+    image: api-gateway:local
+    environment:
+          GATEWAY_IDENTITY_URI: http://identity-service:8084
+          GATEWAY_ORDER_URI: http://order-service:8081
+          GATEWAY_INVENTORY_URI: http://inventory-service:8082
+          GATEWAY_BFF_URI: http://bff-service:8085
+    networks:   
+        - enterprise-lab
+    ports:
+        - "8080:8080"
+    depends_on:
+        - identity-service
+        - order-service
+        - inventory-service
+        - bff-service
+          
+  order-service:
+    image: order-service:local
+    environment:
+        SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-dev:5432/desenvolvimento?currentSchema=enterprise_lab
+        SPRING_DATASOURCE_USERNAME: andre
+        SPRING_DATASOURCE_PASSWORD: dev123
+        JWT_SECRET: ${JWT_SECRET}
+        AWS_ACCESS_KEY_ID: local-dev
+        AWS_SECRET_ACCESS_KEY: minha-chave-local
+        AWS_DEFAULT_REGION: us-east-1
+        AWS_ENDPOINT_URL: http://localstack:4566
+    networks:   
+        - enterprise-lab
+    ports:
+        - "8081:8081"
+        
+  inventory-service:
+    image: inventory-service:local
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-dev:5432/desenvolvimento?currentSchema=enterprise_lab
+      SPRING_DATASOURCE_USERNAME: andre
+      SPRING_DATASOURCE_PASSWORD: dev123
+      JWT_SECRET: ${JWT_SECRET}
+      AWS_ACCESS_KEY_ID: local-dev
+      AWS_SECRET_ACCESS_KEY: minha-chave-local
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL: http://localstack:4566
+    networks:   
+      - enterprise-lab
+    ports:
+      - "8082:8082"
+      
+  identity-service:
+    image: identity-service:local
+    environment:
+        SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-dev:5432/desenvolvimento?currentSchema=enterprise_lab
+        SPRING_DATASOURCE_USERNAME: andre
+        SPRING_DATASOURCE_PASSWORD: dev123
+        JWT_SECRET: ${JWT_SECRET}
+        ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Defina ADMIN_PASSWORD no arquivo .env}
+    networks:   
+        - enterprise-lab
+    ports:
+        - "8084:8084"
 
 volumes:
   localstack_data:
+
+networks:
+    enterprise-lab:
+      external: true

@@ -3,7 +3,6 @@ package com.enterprise.lab.bff.client;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 
-import java.math.BigDecimal;
 import java.net.URL;
 
 import org.junit.jupiter.api.AfterEach;
@@ -67,11 +66,11 @@ class OrderClientTest {
 
 	@Test
 	void shouldFindOrderById() throws Exception {
-		
+
 		StepVerifier.create(orderClient.findById(18L, "Bearer test-token")).assertNext(order -> {
 			assertEquals("CREATED", order.status());
 		}).verifyComplete();
-		
+
 //		mockWebServer.enqueue(
 //				new MockResponse().setResponseCode(200).addHeader("Content-Type", "application/json").setBody("""
 //						{

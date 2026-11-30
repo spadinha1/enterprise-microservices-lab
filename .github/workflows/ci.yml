@@ -62,7 +62,7 @@ jobs:
       AWS_ACCESS_KEY_ID: local-dev
       AWS_SECRET_ACCESS_KEY: minha-chave-local
       AWS_DEFAULT_REGION: us-east-1
-      ADMIN_PASSWORD: LocalDev-Admin-123!
+      ADMIN_PASSWORD: lvgqdndn17
       JWT_SECRET: bG9jYWwtdGVzdC1zZWNyZXQtMTIzNDU2Nzg5MDEyMzQ1Njc4OTA=
 
     steps:
