@@ -67,7 +67,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java 25
         uses: actions/setup-java@v5
@@ -75,6 +75,16 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
+      
+      - name: Generate and install Order Service stubs
+        if: matrix.service == 'bff-service'
+        working-directory: services/order-service
+        run: |
+            mvn --batch-mode clean
+            mvn --batch-mode sh.stubborn:stubborn-contract-maven-plugin:convert
+            mvn --batch-mode sh.stubborn:stubborn-contract-maven-plugin:generateTests
+            mvn --batch-mode sh.stubborn:stubborn-contract-maven-plugin:generateStubs
+            mvn --batch-mode install -DskipTests
 
       - name: Create database schema
         env:
