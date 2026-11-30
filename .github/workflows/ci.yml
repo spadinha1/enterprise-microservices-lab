@@ -37,11 +37,16 @@ jobs:
           DEBUG: "0"
         ports:
           - 4566:4566
+#        options: >-
+#          --health-cmd "curl -f http://localhost:4566/_localstack/health || exit 1"
+#          --health-interval 10s
+#          --health-timeout 5s
+#          --health-retries 10
         options: >-
-          --health-cmd "curl -f http://localhost:4566/_localstack/health || exit 1"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 10
+          --health-cmd "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:4566/_localstack/health', timeout=2)\""
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
 
     strategy:
       fail-fast: false
