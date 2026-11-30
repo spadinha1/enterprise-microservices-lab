@@ -1,0 +1,83 @@
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - feature/project-structure
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: desenvolvimento
+          POSTGRES_USER: andre
+          POSTGRES_PASSWORD: dev123
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U andre -d desenvolvimento"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      localstack:
+        image: localstack/localstack:latest
+        env:
+          LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
+          DEBUG: "0"
+        ports:
+          - 4566:4566
+        options: >-
+          --health-cmd "curl -f http://localhost:4566/_localstack/health || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - order-service
+          - bff-service
+          - inventory-service
+          - identity-service
+          - api-gateway
+
+    env:
+      AWS_ACCESS_KEY_ID: local-dev
+      AWS_SECRET_ACCESS_KEY: minha-chave-local
+      AWS_DEFAULT_REGION: us-east-1
+      ADMIN_PASSWORD: LocalDev-Admin-123!
+      JWT_SECRET: bG9jYWwtdGVzdC1zZWNyZXQtMTIzNDU2Nzg5MDEyMzQ1Njc4OTA=
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Create database schema
+        env:
+          PGPASSWORD: dev123
+        run: |
+          psql -h localhost -U andre -d desenvolvimento \
+            -c "CREATE SCHEMA IF NOT EXISTS enterprise_lab;"
+
+      - name: Build and test
+        working-directory: services/${{ matrix.service }}
+        run: mvn --batch-mode clean verify

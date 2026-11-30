@@ -23,6 +23,7 @@ app:
         sqs:
             order-created-queue: order-created
             stock-reservation-failed-queue: stock-reservation-failed
+            initialize-queues: true
 
 server:
     port: 8082
